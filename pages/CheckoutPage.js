@@ -13,7 +13,9 @@ class CheckoutPage {
         this.continueBtn = '#continue';
         this.finishBtn = '#finish';
 
+        this.errorMessage = '[data-test="error"]';
         this.completeHeader = '.complete-header';
+        this.cartItem = '.cart_item';
     }
 
     async enterInformation(first, last, zip) {
@@ -36,6 +38,18 @@ class CheckoutPage {
 
     }
 
+    async verifySummaryItems(expectedCount) {
+
+        await expect(this.page.locator(this.cartItem)).toHaveCount(expectedCount);
+
+    }
+
+    async verifyError(message) {
+
+        await expect(this.page.locator(this.errorMessage)).toContainText(message);
+
+    }
+
     async finishOrder() {
 
         await this.page.click(this.finishBtn);
@@ -46,6 +60,13 @@ class CheckoutPage {
 
         await expect(this.page.locator(this.completeHeader))
             .toHaveText('Thank you for your order!');
+
+    }
+
+    async verifyOrderNotCompleted() {
+
+        await expect(this.page).not.toHaveURL(/checkout-complete.html/);
+        await expect(this.page.locator(this.completeHeader)).not.toBeVisible();
 
     }
 
