@@ -16,16 +16,6 @@ This repository contains an end-to-end automation test suite built with Playwrig
 
 ## Project Structure
 
-QA-Automation-Assignment
-│
-├── pages
-├── tests
-├── test-data
-├── utils
-├── .github
-├── playwright.config.js
-├── package.json
-└── README.md
 
  `tests/`
   `sanity.spec.js` - A basic sanity test that validates the SauceDemo homepage.

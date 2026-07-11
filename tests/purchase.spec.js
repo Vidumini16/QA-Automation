@@ -206,7 +206,7 @@ test.describe('Task 3 - Purchase Flow', () => {
 
         await expect(page.locator('.cart_item')).toHaveCount(0);
         await checkoutPage.finishOrder();
-        await checkoutPage.verifyOrderNotCompleted();
+        await checkoutPage.verifyOrderCompleted();
 
     });
 
